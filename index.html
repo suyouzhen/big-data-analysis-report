@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大數據分析專題報告｜Big Data Analytics Report</title>
+  <meta name="description" content="大數據分析文件報告：核心 5V 特性、現代湖倉一體技術架構、互動式產業數據儀表板與治理建議。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">BD</span>
+        <span>大數據分析專題報告</span>
+      </div>
+      <nav class="nav-links" aria-label="報告導覽">
+        <a href="#summary">執行摘要</a>
+        <a href="#five-v">5V 核心特性</a>
+        <a href="#architecture">技術架構</a>
+        <a href="#dashboard">互動儀表板</a>
+        <a href="#cases">產業應用</a>
+        <a href="#trends">趨勢與建議</a>
+      </nav>
+      <div class="actions">
+        <button id="themeToggle" class="btn" type="button">深色模式</button>
+        <button id="printBtn" class="btn btn-primary" type="button">列印 / 存成 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="summary" class="hero">
+      <div class="hero-meta">
+        <span class="pill">文件報告製作練習</span>
+        <span class="pill pill-accent">主題：大數據分析（Big Data Analytics）</span>
+        <span class="pill">版本：2026 Q4 實務綜述</span>
+      </div>
+      <h1>從海量資料到決策價值：大數據分析架構、產業洞察與落地策略報告</h1>
+      <p>
+        本報告系統性梳理大數據分析的核心理論（5V 模型）、現代資料工程與湖倉一體（Lakehouse）處理管線，並透過四項代表性產業情境指標，說明企業如何將高頻異質資料轉化為即時營運洞察與可衡量的商業回報。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">資料自動化處理率</div>
+          <div class="kpi-value">89.4%</div>
+          <div class="kpi-note">▲ 較傳統人工報表提升 +34%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">即時串流分析延遲</div>
+          <div class="kpi-value">&lt; 1.8 秒</div>
+          <div class="kpi-note">▲ 支援毫秒級異常預警</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">跨部門決策週期縮短</div>
+          <div class="kpi-value">-62%</div>
+          <div class="kpi-note">▲ 由週報進化為日內決策</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">預測模型平均準確率</div>
+          <div class="kpi-value">92.7%</div>
+          <div class="kpi-note">▲ 結合特徵工程與持續監控</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="five-v" class="section">
+      <div class="section-header">
+        <h2>一、大數據核心 5V 特性解析</h2>
+        <span>界定資料工程設計與儲存選型的五大維度</span>
+      </div>
+      <div class="grid-5v">
+        <article class="v-card">
+          <div class="v-tag">Volume｜資料量</div>
+          <h3>海量規模儲存</h3>
+          <p>從 TB 跨入 PB 與 EB 等級，涵蓋交易紀錄、系統日誌與感測器時序數據，需仰賴分散式儲存與物件儲存降低單位成本。</p>
+        </article>
+        <article class="v-card">
+          <div class="v-tag">Velocity｜速度</div>
+          <h3>高頻即時串流</h3>
+          <p>點擊流、IoT 遙測與金流交易每秒持續產生，系統必須支援 Kafka / Flink 等串流引擎進行即時過濾與告警。</p>
+        </article>
+        <article class="v-card">
+          <div class="v-tag">Variety｜多樣性</div>
+          <h3>異質結構整合</h3>
+          <p>同時包含關聯式表格（結構化）、JSON 日誌（半結構化）與影像文本（非結構化），須以統一中繼資料層管理。</p>
+        </article>
+        <article class="v-card">
+          <div class="v-tag">Veracity｜真實性</div>
+          <h3>資料品質治理</h3>
+          <p>原始資料常伴隨缺漏、重複與格式漂移；透過自動化 Schema 驗證、血緣追蹤與異常值清洗確保分析可信度。</p>
+        </article>
+        <article class="v-card">
+          <div class="v-tag">Value｜價值密度</div>
+          <h3>洞察變現能力</h3>
+          <p>大數據的終極目標並非堆疊容量，而是藉由描述性、預測性與指示性分析，直接驅動降本、增效與風險控管。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="section-header">
+        <h2>二、現代大數據處理流程與技術架構</h2>
+        <span>從資料擷取到 AI 應用的五階段管線（ELT + Lakehouse）</span>
+      </div>
+      <div class="card">
+        <div class="pipeline">
+          <div class="stage">
+            <span class="stage-num">Step 01</span>
+            <h4>資料採集與匯入</h4>
+            <p>整合資料庫 CDC、API 排程與 IoT 串流匯流排（如 Kafka），以高吞吐方式落地原始資料。</p>
+          </div>
+          <div class="stage">
+            <span class="stage-num">Step 02</span>
+            <h4>原始儲存分層</h4>
+            <p>採 Bronze / Silver / Gold 分層湖倉架構，保留原始稽核軌跡並支援開放表格格式（Iceberg / Delta）。</p>
+          </div>
+          <div class="stage">
+            <span class="stage-num">Step 03</span>
+            <h4>清洗與特徵轉換</h4>
+            <p>透過分散式計算引擎（Spark / dbt）執行去重、標準化、主鍵關聯與機器學習特徵建構。</p>
+          </div>
+          <div class="stage">
+            <span class="stage-num">Step 04</span>
+            <h4>分析與模型推論</h4>
+            <p>結合 OLAP 查詢引擎與預測模型，產出顧客分群、需求預測、異常偵測與財務歸因結果。</p>
+          </div>
+          <div class="stage">
+            <span class="stage-num">Step 05</span>
+            <h4>視覺化與決策閉環</h4>
+            <p>透過 BI 儀表板、自動化預警與 API 回寫業務系統，讓分析結果即時回饋至前線作業。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-header">
+        <h2>三、互動式產業分析儀表板（模擬情境）</h2>
+        <span>點選不同產業情境，檢視資料規模趨勢、來源佔比與效能指標</span>
+      </div>
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="產業情境切換">
+          <button class="tab-btn active" data-scenario="retail" type="button">電商零售</button>
+          <button class="tab-btn" data-scenario="manufacturing" type="button">智慧製造</button>
+          <button class="tab-btn" data-scenario="finance" type="button">金融風控</button>
+          <button class="tab-btn" data-scenario="healthcare" type="button">精準醫療</button>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-box">
+            <h3 id="trendTitle">年度資料處理量成長趨勢（TB / 月）</h3>
+            <p class="chart-sub" id="trendSub">近六季自動化管線處理容量變化</p>
+            <div class="svg-wrap" id="trendChart"></div>
+          </div>
+          <div class="chart-box">
+            <h3 id="sourceTitle">主要資料來源佔比（%）</h3>
+            <p class="chart-sub" id="sourceSub">結構化交易與非結構化行為資料分布</p>
+            <div class="svg-wrap" id="barChart"></div>
+          </div>
+        </div>
+
+        <div class="scenario-summary" id="scenarioSummary"></div>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="section-header">
+        <h2>四、跨產業實務應用比較表</h2>
+        <span>關鍵分析問題、使用技術與量化效益對照</span>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>應用領域</th>
+              <th>核心分析場景</th>
+              <th>關鍵資料來源</th>
+              <th>代表技術堆疊</th>
+              <th>預期量化成效</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>電商與新零售</strong></td>
+              <td>即時個人化推薦、動態定價與流失預警</td>
+              <td>瀏覽點擊流、購物車紀錄、會員偏好</td>
+              <td>Kafka + Spark + 特徵商店</td>
+              <td>轉換率提升 15%～24%</td>
+            </tr>
+            <tr>
+              <td><strong>智慧製造</strong></td>
+              <td>機台預測性維護、良率異常根因追蹤</td>
+              <td>PLC 感測器震動/溫度時序、AOI 影像</td>
+              <td>MQTT + TimescaleDB / Flink</td>
+              <td>非計畫停機減少 30%</td>
+            </tr>
+            <tr>
+              <td><strong>金融科技</strong></td>
+              <td>信用卡盜刷即時攔截、信用評等建模</td>
+              <td>授權交易串流、裝置指紋、圖譜關聯</td>
+              <td>Flink + 圖資料庫 + XGBoost</td>
+              <td>誤判率降低 22%，毫秒攔截</td>
+            </tr>
+            <tr>
+              <td><strong>智慧城市與交通</strong></td>
+              <td>路網車流預測、尖峰號誌動態調控</td>
+              <td>ETC 門架、公車 GPS、路口影像辨識</td>
+              <td>串流平台 + 空間索引分析</td>
+              <td>主幹道平均延誤縮短 18%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="trends" class="section">
+      <div class="section-header">
+        <h2>五、治理挑戰、未來趨勢與行動建議</h2>
+        <span>兼顧資料合規、系統彈性與 AI 時代的新型態分析架構</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>核心挑戰與風險控管</h3>
+          <ul class="list-clean">
+            <li><strong>資料孤島與口徑不一：</strong>各部門指標定義分歧，建議建立企業級語意層（Semantic Layer）與統一指標字典。</li>
+            <li><strong>隱私保護與法規遵循：</strong>落實欄位級遮罩、去識別化與最小權限存取控制，符合個資法與國際資安規範。</li>
+            <li><strong>雲端運算成本膨脹：</strong>導入分層儲存生命週期策略與查詢快取，避免全表掃描造成的資源浪費。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2026–2028 關鍵發展建議</h3>
+          <ul class="list-clean">
+            <li><strong>湖倉一體（Lakehouse）：</strong>整合資料湖低成本與資料倉儲 ACID 交易特性，減少重複搬運。</li>
+            <li><strong>AI 與自然語言查詢（NL2SQL）：</strong>結合大型語言模型與企業中繼資料，讓業務人員可用自然語言安全探索數據。</li>
+            <li><strong>DataOps 自動化品質監測：</strong>將資料測試與血緣追蹤納入 CI/CD 流程，確保報表與模型輸入持續穩定。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>大數據分析專題文件報告｜Static Web Report 部署於 GitHub Pages</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
